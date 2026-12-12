@@ -1,5 +1,6 @@
 - name: Test connexion SSH
   hosts: all
+  become: true
   gather_facts: true
   tasks:
     - name: Ping
