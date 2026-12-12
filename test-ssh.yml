@@ -1,0 +1,20 @@
+- name: Test connexion SSH
+  hosts: all
+  gather_facts: true
+  tasks:
+    - name: Ping
+      ansible.builtin.ping:
+
+    - name: Infos machine
+      ansible.builtin.debug:
+        msg: "{{ ansible_hostname }} - {{ ansible_distribution }} {{ ansible_distribution_version }}"
+
+    - name: Test sudo
+      ansible.builtin.command: whoami
+      become: true
+      register: qui
+      changed_when: false
+
+    - name: Résultat sudo
+      ansible.builtin.debug:
+        msg: "sudo fonctionne : {{ qui.stdout }}"
