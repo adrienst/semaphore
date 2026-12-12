@@ -3,6 +3,14 @@
   become: true
   gather_facts: true
   tasks:
+
+    - name: Qui suis-je ?
+      ansible.builtin.command: whoami
+      register: qui
+      changed_when: false
+
+    - ansible.builtin.debug:
+        var: qui.stdout
     - name: Ping
       ansible.builtin.ping:
 
