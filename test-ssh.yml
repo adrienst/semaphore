@@ -34,5 +34,10 @@
         upgrade: yes
         update_cache: yes
         cache_valid_time: 86400 #One day
-  
+
+    - name: Update Flatpak
+      ansible.builtin.command: flatpak update -y --noninteractive
+      registrer: flatpak_sys
+      changed_when: "'Nothing to do' not in flatpak_sys.stdout"
+      when: flatpak_check.rc == 0
 
