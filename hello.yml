@@ -1,0 +1,8 @@
+- name: Test Semaphore
+  hosts: localhost
+  connection: local
+  gather_facts: true
+  tasks:
+    - name: Dire bonjour
+      ansible.builtin.debug:
+        msg: "Bonjour depuis {{ ansible_hostname }} !"
