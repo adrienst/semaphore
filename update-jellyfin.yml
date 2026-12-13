@@ -31,7 +31,7 @@
         msg: "sudo fonctionne : {{ qui.stdout }}"
         
     - name: Check local Appimage version
-      ansible.builtin.command: /home/adrien/application/JellyfinDesktop-x86_64.AppImage --version
+      ansible.builtin.command: /home/adrien/applications/JellyfinDesktop-x86_64.AppImage --version
       register: appimage_version
       #changed_when: false
       #failed_when: false
