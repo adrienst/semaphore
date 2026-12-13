@@ -30,11 +30,11 @@
       ansible.builtin.debug:
         msg: "sudo fonctionne : {{ qui.stdout }}"
         
-    - name: Check if flatpak is present
-      ansible.builtin.command: which flatpak
-      register: flatpak_check
-      changed_when: false
-      failed_when: false
+    - name: Check local Appimage version
+      ansible.builtin.command: ./JellyfinDesktop-x86_64.AppImage --version
+      register: appimage_version
+      #changed_when: false
+      #failed_when: false
 
     - name: Update and upgrade apt packages
       apt:
