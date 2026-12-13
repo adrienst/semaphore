@@ -31,20 +31,12 @@
         msg: "sudo fonctionne : {{ qui.stdout }}"
         
     - name: Check local Appimage version
-      ansible.builtin.command: ./JellyfinDesktop-x86_64.AppImage --version
+      ansible.builtin.command: ~/application/JellyfinDesktop-x86_64.AppImage --version
       register: appimage_version
       #changed_when: false
       #failed_when: false
 
-    - name: Update and upgrade apt packages
-      apt:
-        upgrade: yes
-        update_cache: yes
-        cache_valid_time: 86400 #One day
+    - name: Résultat Check local Appimage version
+      ansible.builtin.debug:
+        msg: "appimage version: {{ appimage_version.stdout }}"
 
-        
-    - name: Update all flatpak
-      ansible.builtin.command: flatpak update -y --noninteractive
-      register: flatpak_sys
-      changed_when: "'Nothing to do' not in flatpak_sys.stdout"
-      when: flatpak_check.rc == 0
